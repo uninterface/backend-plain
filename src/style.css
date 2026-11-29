@@ -145,8 +145,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  border: 1px solid var(--plain-border);
-  padding: 1.25rem;
 }
 .plain-field {
   box-sizing: border-box;
