@@ -9,9 +9,8 @@ This reference describes presentation policies, toolkit mappings and integration
 Ordinary `UiContent` uses `1rem` and spacious uses `1.5rem`. Compact
 uses the reusable `--plain-space-sm` theme value, which defaults to `0.5rem`.
 
-`inset="compact"` requires `content.inset.compact.v1` and
-`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
-all sides in static and scrolling content. Keep custom values in ascending order from
+`content.inset.v2` covers `none`, `compact`, `default`, and `spacious`.
+Insets apply to all sides in static and scrolling content. Keep custom values in ascending order from
 compact through ordinary to spacious. Allow room for visible control focus.
 
 ## Content wrapping in narrow regions
@@ -30,7 +29,7 @@ Fields retain help text alongside validation feedback, but allocate no empty fee
 
 ## Linear layouts
 
-`UiLayout.vue` fulfills `layout.linear.v1`, `layout.division.v1`, `layout.reactive.v1`, `layout.wrap.v1`, `layout.align.v1`, and `layout.scroll.v1`. It consumes resolved options from core, allocates keyed children, preserves them during prop updates, and supplies backend spacing and scroll focus treatment. It works without a provider ancestor and never detects desktop/mobile itself. See **UiLayout** in `@uninterface/uninterface` (`docs/api/components/UiLayout.md`) for exact supported combinations and host-height requirements. Browser geometry verification is required in addition to declarations and DOM tests.
+`UiLayout.vue` fulfills `layout.linear.v1`, `layout.division.v1`, `layout.reactive.v1`, `layout.wrap.v1`, `layout.align.v2`, and `layout.scroll.v1`. It consumes resolved options from core, allocates keyed children, preserves them during prop updates, and supplies backend spacing and scroll focus treatment. It works without a provider ancestor and never detects desktop/mobile itself. See **UiLayout** in `@uninterface/uninterface` (`docs/api/components/UiLayout.md`) for exact supported combinations and host-height requirements. Browser geometry verification is required in addition to declarations and DOM tests.
 
 ### Avatars
 
@@ -62,7 +61,7 @@ UiFlowLayout composes this view for content-sized peer items. Cross-axis alignme
 
 `UiNavbar.vue` fulfills `navbar.v1`: brand, navigation and action slots appear in order and wrap without automatic hiding or collapse controls. It provides navigation semantics and backend-owned presentation independently of UiApp. See **UiNavbar** in `@uninterface/uninterface` (`docs/api/components/UiNavbar.md`).
 
-`UiContent.vue` fulfills `content.inset.v1`: content insets fit within the full offered width, without a width cap, landmark, new surface or provider requirement. Insets coordinate with the navbar's horizontal spacing. See **UiContent** in `@uninterface/uninterface` (`docs/api/components/UiContent.md`).
+`UiContent.vue` fulfills `content.inset.v2`: content insets fit within the full offered width, without a width cap, landmark, new surface or provider requirement. Insets coordinate with the navbar's horizontal spacing. See **UiContent** in `@uninterface/uninterface` (`docs/api/components/UiContent.md`).
 
 Viewport UiApp hosting measures its available height (hosting.viewport.v1). UiRegionLayout.vue fulfills layout.region-scroll.v1 for one named vertical group, with retained supporting regions and a keyboard-accessible overflow escape. See **application layouts** in `@uninterface/uninterface` (`docs/guides/application-layouts.md`).
 
@@ -160,7 +159,7 @@ Plain's current bounded native UiMultiSelect listbox remains a documented differ
 
 ## Shared input frames
 
-Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v1`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
+Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
 Plain input frames reuse the ordinary plain-input surface: square corners, the same padding and small/normal/large dimensions, and matching border, invalid border and focus outline treatments. The frame adds only inward flex arrangement. Immediate UiButton actions fit its content row and inherit its type scale; nested independent controls retain their own sizing. Parts share the frame focus outline, and disabled temporal participants do not dim a second time inside a disabled frame. File inputs and temporal ranges reuse this surface as well.
 
@@ -186,7 +185,7 @@ The adapter uses core's backend helper `useUiMenuPoint` to retain the original c
 
 ## Compound-control baseline alignment
 
-The backend declares `layout.baseline.v1` for horizontal UiLayout/UiFlowLayout rows, with and without wrapping. The existing native CSS Grid/Flexbox allocation consumes `align="baseline"`; keyed allocation and stacking wrappers stay in place. Each wrapped row aligns independently. Vertical baseline alignment and UiRegionLayout baseline requests fail in core.
+`layout.align.v2` includes baseline alignment for horizontal UiLayout and UiFlowLayout rows, with and without wrapping. The existing native CSS Grid/Flexbox allocation consumes `align="baseline"`; keyed allocation and stacking wrappers stay in place. Each wrapped row aligns independently. Vertical baseline alignment and UiRegionLayout baseline requests fail in core.
 
 Input-frame editor participants supply the first editable baseline, ahead of leading icons and trailing actions. Native minimum-height surplus is centered around the content line. Button hosts use baseline vertical alignment; visible captions participate in baseline export while decorations retain their centered treatment. Field/form wrappers propagate the reference naturally; above labels expose their first line, while hidden/floating labels expose editable content. These adaptations preserve native typography, padding and control ownership. Arbitrary opaque content retains native baseline/fallback behavior; no DOM search or measured offset selects its business target.
 
@@ -197,7 +196,7 @@ The table's private cell-content part middle-aligns a direct button host in its 
 The Shared input frame keyword row and Collections OrderSearch row exercise this behavior. Source/DOM checks do not establish painted text alignment; browser acceptance must compare actual text baselines at supported sizes, RTL, wrapping, feedback and loading states.
 
 
-Framed UiTextInput also supports `minWidthCharacters` (`input.frame.min-width.v1`). The real editor allocation consumes a minimum in font-relative `ch` units; the inner native input continues to fill it. This minimum takes precedence over shrinking/percentage maxima in an insufficient host and is never a minlength constraint. Omission preserves the existing compact minimum and maximum-width behavior. OrderSearch and the Shared input frame keyword example request 20 cells; this is a business-composition choice, not a backend-wide search width.
+Framed UiTextInput also supports `minWidthCharacters` (`input.frame.sizing.v2`). The real editor allocation consumes a minimum in font-relative `ch` units; the inner native input continues to fill it. This minimum takes precedence over shrinking/percentage maxima in an insufficient host and is never a minlength constraint. Omission preserves the existing compact minimum and maximum-width behavior. OrderSearch and the Shared input frame keyword example request 20 cells; this is a business-composition choice, not a backend-wide search width.
 
 ## Neutral buttons
 
