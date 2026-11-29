@@ -72,6 +72,12 @@ body {
   padding: 1rem;
   min-height: 0;
 }
+.plain-content[data-inset='compact'] {
+  padding: var(--plain-space-sm, 0.5rem);
+}
+.plain-content[data-inset='spacious'] {
+  padding: 1.5rem;
+}
 .plain-content[data-inset='none'] {
   padding: 0;
 }

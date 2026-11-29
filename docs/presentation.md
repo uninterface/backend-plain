@@ -4,6 +4,16 @@
 
 This reference describes presentation policies, toolkit mappings and integration limits. Application consumers can start with setup; backend maintainers should also review the native coordination and upgrade-sensitive details here.
 
+## Content insets
+
+Ordinary `UiContent` uses `1rem` and spacious uses `1.5rem`. Compact
+uses the reusable `--plain-space-sm` theme value, which defaults to `0.5rem`.
+
+`inset="compact"` requires `content.inset.compact.v1` and
+`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
+all sides in static and scrolling content. Keep custom values in ascending order from
+compact through ordinary to spacious. Allow room for visible control focus.
+
 ## Content wrapping in narrow regions
 
 UiContent allows an otherwise unbreakable word to wrap when it exceeds the available line width (`overflow-wrap: break-word`). This includes bare text and inline spans, independently of an enclosing card or paragraph. Ordinary word boundaries remain preferred; explicit descendant whitespace/wrapping rules retain ownership. The adapter supplies this default without author-side CSS, and without changing content insets or resize shares. Bootstrap's native card already provides equivalent inherited wrapping; UiContent also supplies it outside cards.
