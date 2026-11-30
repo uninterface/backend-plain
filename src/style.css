@@ -1,4 +1,5 @@
 @import './native-content.css';
+@import './text-presentation.css';
 
 :root {
   color-scheme: light dark;
