@@ -24,6 +24,10 @@ const openSuggestions = createBrowserFixture(
   build,
   new URL('./fixtures/suggestions.ts', import.meta.url),
 )
+const openBadges = createBrowserFixture(
+  build,
+  new URL('./fixtures/badge-variants.ts', import.meta.url),
+)
 
 type ProgressPage = Window & {
   Fixture: { mount: typeof mountProgress }
@@ -33,6 +37,41 @@ type SurfacesPage = Window & {
   Fixture: { mount: typeof mountSurfaces }
   fixture: Awaited<ReturnType<typeof mountSurfaces>>
 }
+
+test('badge treatment follows the prop while preserving caller data attributes', async ({
+  page,
+}) => {
+  await openBadges(page)
+  const changing = page.getByTestId('changing-badge')
+  const defaultBadge = page.getByTestId('default-badge')
+  const paint = (badge: Locator) =>
+    badge.evaluate((node) => {
+      const { backgroundColor, borderTopColor, color } = getComputedStyle(node)
+      return { backgroundColor, borderTopColor, color }
+    })
+
+  await expect(changing).toHaveAttribute('data-variant', 'filled')
+  await expect(defaultBadge).toHaveAttribute('data-variant', 'soft')
+  const outline = await paint(changing)
+  expect(outline.backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  expect(outline.borderTopColor).toBe(outline.color)
+  expect(await paint(defaultBadge)).toEqual(outline)
+
+  await page.getByRole('button', { name: 'Use filled' }).click()
+  await expect(changing).toHaveAttribute('data-variant', 'filled')
+  await expect(changing).toHaveCSS('background-color', outline.color)
+
+  await page.getByRole('button', { name: 'Use soft' }).click()
+  await expect(changing).toHaveAttribute('data-variant', 'filled')
+  const soft = await paint(changing)
+  expect(soft.backgroundColor).not.toBe(outline.color)
+  expect(soft.backgroundColor).not.toBe(outline.backgroundColor)
+  expect(soft.color).toBe(outline.color)
+
+  await page.getByRole('button', { name: 'Use outline' }).click()
+  await expect(changing).toHaveAttribute('data-variant', 'filled')
+  expect(await paint(changing)).toEqual(outline)
+})
 
 test('suggestions give loading and empty feedback the option row insets', async ({
   page,

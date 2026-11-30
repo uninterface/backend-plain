@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiBadge uses smaller, ordinary and larger backend styles. Small and large adjust the badge’s own typography and padding relative to the surrounding text.
+
 | Controls | Native levels and mapping |
 |---|---|
 | UiTextInput, UiSelect, UiCheckbox | -1 / 0 / 1 → smaller / ordinary / larger |
