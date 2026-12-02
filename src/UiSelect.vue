@@ -7,9 +7,14 @@
   import { useControlSize } from './controlSize'
   import { focusUiTarget } from '@uninterface/uninterface/backend'
   import { computed, ref } from 'vue'
-  import type { UiSelectViewProps } from '@uninterface/uninterface/backend'
+  import type {
+    UiSelectViewProps,
+    UiSelectViewSlots,
+  } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiSelectViewProps>()
+  // The native picker renders the projected labels in both surfaces.
+  defineSlots<UiSelectViewSlots>()
   const invalidPresentation = useUiFieldFailure(() => props.binding)
   function groups() {
     const result: { label?: string; options: typeof props.options }[] = []

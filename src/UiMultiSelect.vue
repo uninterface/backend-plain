@@ -8,10 +8,12 @@
     useUiFieldDescription,
     useUiFieldFailure,
     type UiMultiSelectViewProps,
+    type UiMultiSelectViewSlots,
   } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiMultiSelectViewProps>()
+  defineSlots<UiMultiSelectViewSlots>()
   const emit = defineEmits<{
     update: [value: string[]]
     clear: []
