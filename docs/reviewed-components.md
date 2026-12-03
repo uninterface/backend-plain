@@ -20,11 +20,13 @@ Temporal ranges compose both endpoints, separator and supporting actions inside 
 
 Plain text/password editors put the unframed text target and reveal action inside one reference input surface. Ordinary temporal editors keep the browser-native input and indicator inside that surface. Integrated boundary and File Clear actions inherit the input font and fit its content row.
 
-UiUploadRegion uses a workflow binding with retained-field or service destinations. Optional progress, preview and actions are arranged entirely by this backend. Plain owns the reference border, chooser button and native progress presentation. The complete named region receives drops and fits its contents within an explicit extent without scrolling; optional contents no longer reserve blank rows. Upload/association locks persist when progress or preview is absent. Focus moves to an available chooser/action or the region when a focused action disappears. Preview URL lifetime remains core-owned; controller lifetime belongs to the business composition.
+UiUploadRegion uses a workflow binding with retained-field or service destinations. Optional progress, preview and actions are arranged entirely by this backend. Plain uses the square, themed input surface by default and a dotted border on request. It uses the native chooser button and native progress presentation. The complete named region receives drops and fits its contents within an explicit extent without scrolling; optional contents no longer reserve blank rows. Upload/association locks persist when progress or preview is absent. Focus moves to an available chooser/action or the region when a focused action disappears. Preview URL lifetime remains core-owned; controller lifetime belongs to the business composition.
 
 The upload group is excluded from ordinary Tab traversal (tabindex=-1 while enabled); Tab visits the chooser/actions directly. Named fallback focus remains available when no action accepts focus. Ordinary Plain chooser/action indicators are retained.
 
 The disabled upload boundary uses the same 0.65 opacity as the shared input frame and a not-allowed cursor. Enabled region focus uses the shared input's 3px focus token and containment-aware offset. Shared input-frame wrappers also lose their focus target when disabled; live disabling releases internal surface focus, and upload recovery cannot focus a disabled region.
+
+In forced colors, eligible drag-over shows a system-highlight stroke inside either perimeter. The stroke leaves room for the keyboard focus outline.
 
 Verify appearance and geometry in the browser, including zoom and RTL.
 

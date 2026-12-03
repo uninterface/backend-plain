@@ -69,7 +69,7 @@ The following mappings describe this installed adapter. Shared strategy requests
 
 | Backend | Presentation and concrete adaptation |
 |---|---|
-| Plain | Reference bordered region, ordinary chooser and native progress; Plain owns its own presentation |
+| Plain | Square themed input surface by default, with an ordinary chooser and native progress |
 
 ### Notice variants
 

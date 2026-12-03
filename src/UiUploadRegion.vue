@@ -41,7 +41,8 @@
     :data-upload-phase="phase"
     :data-upload-error="!!issue || undefined"
     :data-upload-recovery="!!issue || !!progress?.canRetry || undefined"
-    class="plain-upload-region"
+    class="plain-input plain-upload-region"
+    :data-boundary="boundary"
     :data-extent="extent"
     :style="
       allocatedHeight === undefined
