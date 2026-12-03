@@ -1902,6 +1902,11 @@ body,
   inline-size: 2.5rem;
   justify-content: center;
 }
+.plain-entry-item[data-navigation-row='rail'] > .plain-entry-icon {
+  font-size: var(--uninterface-measure-navigation-rail-icon-size, 1em);
+  align-items: center;
+  justify-content: center;
+}
 .plain-entry-item[data-navigation-row='rail']
   > span:last-child:not(.plain-navigation-hidden-label):not(.plain-entry-icon) {
   position: absolute;
