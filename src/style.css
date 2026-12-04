@@ -3143,6 +3143,52 @@ body,
   align-self: baseline;
 }
 
+.plain-input-frame[data-ui-number-input] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'editor increase'
+    'editor decrease';
+  column-gap: 0.5em;
+  row-gap: 0;
+}
+.plain-input-frame[data-ui-number-input='split'] {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'decrease editor increase';
+}
+.plain-input-frame[data-ui-number-input] > [data-ui-frame-editor] {
+  grid-area: editor;
+  align-self: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+.plain-input-frame[data-ui-number-input]
+  > .plain-button-host:has([data-ui-number-step='increase']) {
+  grid-area: increase;
+}
+.plain-input-frame[data-ui-number-input]
+  > .plain-button-host:has([data-ui-number-step='decrease']) {
+  grid-area: decrease;
+}
+/* Keep the stack inside the ordinary field allocation. */
+.plain-input-frame[data-ui-number-input='stack'] > .plain-button-host {
+  contain: size;
+  inline-size: 1.75em;
+  align-self: stretch;
+}
+.plain-input-frame[data-ui-number-input='stack'] > .plain-button-host > button {
+  min-block-size: 0;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  font-size: 0.875em;
+  line-height: 1;
+}
+
 .plain-text-surface > .plain-text-editor {
   align-self: baseline;
 }

@@ -179,6 +179,8 @@ Plain's current bounded native UiMultiSelect listbox remains a documented differ
 
 ## Shared input frames
 
+`UiNumberInput` uses the field's ordinary text alignment and height. The stack puts plus above minus at the trailing edge. The split variant puts minus at the leading edge and plus at the trailing edge. A browser number input sanitizes drafts using its own number syntax. The Plain frame keeps the localized text draft and exposes the field's step actions.
+
 Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
 Plain input frames reuse the ordinary plain-input surface: square corners, the same padding and small/normal/large dimensions, and matching border, invalid border and focus outline treatments. The frame adds only inward flex arrangement. Immediate UiButton actions fit its content row and inherit its type scale; nested independent controls retain their own sizing. Parts share the frame focus outline, and disabled temporal participants do not dim a second time inside a disabled frame. File inputs and temporal ranges reuse this surface as well.
