@@ -28,7 +28,7 @@
   const { text, focused, update, blur } = useUiTemporalEditor(props)
   const editor = ref<UiFocusHandle>()
   const { frame } = useUiControlFrameParticipant({
-    focus: () => editor.value?.focus() ?? Promise.resolve(null),
+    focus: () => editor.value?.focus() ?? Promise.resolve(false),
     invalid: () => props.binding.invalid,
   })
   // Keep the native editor for its own partial draft; fall back only for
@@ -51,7 +51,7 @@
     nativeDraft.value = value
     props.update(value)
   }
-  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(null) })
+  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(false) })
 </script>
 <template>
   <TemporalNativeEditor
