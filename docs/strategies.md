@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiTree uses the three-level scale for its row height, label typography and checkbox size.
+
 UiBadge uses smaller, ordinary and larger backend styles. Small and large adjust the badge’s own typography and padding relative to the surrounding text.
 
 | Controls | Native levels and mapping |
