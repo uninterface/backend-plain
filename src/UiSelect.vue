@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -84,7 +85,7 @@
     <select
       :class="[controlSize, { 'plain-invalid': invalidPresentation }]"
       ref="element"
-      v-bind="$attrs"
+      v-bind="uiNativeAttributes($attrs, 'select')"
       :id="binding.id"
       class="plain-select"
       :value="value"
