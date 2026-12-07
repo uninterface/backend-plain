@@ -19,10 +19,9 @@
     presentation?: import('@uninterface/uninterface').UiNavMenuPresentation
     parentKey?: string
   }>()
-  const emit = defineEmits<{
+  defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   defineSlots<{
     entry(props: {
@@ -62,13 +61,6 @@
   })
   const id = useId()
   const anchors = new Map<string, HTMLElement>()
-  function retry(event: MouseEvent) {
-    const button = event.currentTarget as HTMLButtonElement
-    // Loading removes Retry. Keep its keyboard position in the open branch.
-    if (document.activeElement === button)
-      button.closest<HTMLElement>('[role="menu"]')?.focus()
-    emit('retry', props.parentKey)
-  }
 </script>
 <template>
   <ul
@@ -131,7 +123,6 @@
           group
           @activate="$emit('activate', $event)"
           @expand="(key, open) => $emit('expand', key, open)"
-          @retry="$emit('retry', $event)"
         >
           <template #entry="scope">
             <slot
@@ -323,7 +314,6 @@
             :parent-key="node.entry.key"
             @activate="$emit('activate', $event)"
             @expand="(key, open) => $emit('expand', key, open)"
-            @retry="$emit('retry', $event)"
           >
             <template #entry="scope">
               <slot
@@ -346,17 +336,9 @@
       :role="navigation ? undefined : 'none'"
       class="plain-entry-status"
     >
-      <span role="status">{{ status.message }}</span>
-      <button
-        v-if="status.failed"
-        type="button"
-        class="plain-button plain-color-primary plain-variant-text"
-        :role="navigation ? undefined : 'menuitem'"
-        :tabindex="navigation ? undefined : -1"
-        @click="retry"
-      >
-        {{ status.retryLabel }}
-      </button>
+      <span :role="status.failed ? undefined : 'status'">
+        {{ status.message }}
+      </span>
     </li>
   </ul>
 </template>

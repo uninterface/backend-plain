@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { isUiPickerKeyIntent, isUiPickerPointerIntent } from './selectIntent'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -20,6 +21,14 @@
     blur: []
     requestLoad: []
   }>()
+  function keydown(event: KeyboardEvent) {
+    if (!props.binding.disabled && isUiPickerKeyIntent(event))
+      emit('requestLoad')
+  }
+  function pointerdown(event: PointerEvent) {
+    if (!props.binding.disabled && isUiPickerPointerIntent(event))
+      emit('requestLoad')
+  }
   const element = ref<HTMLSelectElement>()
   const description = useUiFieldDescription(() => props.binding)
   const invalid = useUiFieldFailure(() => props.binding)
@@ -81,8 +90,8 @@
       "
       @change="change"
       @blur="emit('blur')"
-      @pointerdown="emit('requestLoad')"
-      @keydown="emit('requestLoad')"
+      @pointerdown="pointerdown"
+      @keydown="keydown"
     >
       <template
         v-for="(group, index) in groups"
@@ -131,6 +140,7 @@
       :data-uninterface-source-state="status.state"
       class="plain-select-status"
       role="status"
+      :aria-live="status.state === 'error' ? 'off' : undefined"
     >
       {{ status.message }}
     </span>

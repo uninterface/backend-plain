@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { uiNativeAttributes } from '@uninterface/uninterface/backend'
+  import { isUiPickerKeyIntent, isUiPickerPointerIntent } from './selectIntent'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -46,13 +47,10 @@
     if (!props.binding.disabled) emit('requestLoad')
   }
   function keydown(event: KeyboardEvent) {
-    if (
-      ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', 'F4'].includes(
-        event.key,
-      ) ||
-      (event.key.length === 1 && !event.ctrlKey && !event.metaKey)
-    )
-      requestLoad()
+    if (isUiPickerKeyIntent(event)) requestLoad()
+  }
+  function pointerdown(event: PointerEvent) {
+    if (isUiPickerPointerIntent(event)) requestLoad()
   }
   function change(event: Event) {
     const select = event.target as HTMLSelectElement
@@ -101,8 +99,7 @@
           .join(' ') || undefined
       "
       :aria-invalid="binding.invalid || undefined"
-      @pointerdown="requestLoad"
-      @click="requestLoad"
+      @pointerdown="pointerdown"
       @keydown="keydown"
       @change="change"
       @blur="$emit('blur')"
@@ -151,6 +148,7 @@
       :data-uninterface-source-state="status.state"
       class="plain-select-status"
       role="status"
+      :aria-live="status.state === 'error' ? 'off' : undefined"
     >
       {{ status.message }}
     </span>

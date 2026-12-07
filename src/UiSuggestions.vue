@@ -66,6 +66,7 @@
           class="plain-suggestions-status"
           :class="{ 'plain-suggestions-status-update': results.length > 0 }"
           role="status"
+          :aria-live="status === 'error' ? 'off' : undefined"
         >
           {{ message }}
         </div>

@@ -112,6 +112,7 @@
       },
       "browser": [
         "testing/native-paint.spec.ts",
+        "testing/picker-pointer.spec.ts",
         "testing/presentation.spec.ts",
         "testing/component-conformance.spec.ts",
         "testing/stacking-popups.spec.ts",
