@@ -28,7 +28,7 @@ Add `@vitejs/plugin-vue` to the Vite configuration. This adapter needs only the 
 ## Initialize the application
 
 Continue at **Initialize the application** in the installed Core guide.
-Its example already includes `@uninterface/backend/style.css`.
+Use the typography imports below for this adapter.
 Plain’s stylesheet sets document typography and line height and supplies its native control styles. It leaves body margins to the application.
 
 `createUiApplication` loads Plain’s integration through the backend alias.
@@ -37,9 +37,16 @@ Plain’s stylesheet sets document typography and line height and supplies its n
 
 ## Typography
 
-See the [default font set](typography.md#default-font-set). Follow
-`docs/guides/typography.md` in the installed Core package to enable it
-or choose a different font set.
+Import this adapter’s native font stack before its backend stylesheet:
+
+```ts
+import '@uninterface/backend/font.css'
+import '@uninterface/backend/style.css'
+```
+
+For CDN or local delivery, use an [optional web font entry](typography.md#default-font-set)
+in place of `font.css`. See the [native font stack](typography.md#native-font-stack)
+for the family order and application override.
 
 ## Check the assembled application
 

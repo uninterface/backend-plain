@@ -13,6 +13,23 @@ const openFixture = createBrowserFixture(
 )
 const uiTest = (page: Page) => createUiTest(page, uiTestAdapter)
 
+const openNativeTypography = createBrowserFixture(
+  build,
+  new URL('./fixtures/native-typography.ts', import.meta.url),
+)
+
+test('native font preset preserves the expected family order', async ({
+  page,
+}) => {
+  await openNativeTypography(page)
+  const families = await page.locator('html').evaluate((element) =>
+    getComputedStyle(element)
+      .fontFamily.split(',')
+      .map((family) => family.replace(/["']/g, '').trim()),
+  )
+  expect(families).toEqual(['system-ui', 'sans-serif'])
+})
+
 test('Plain paints inset focus on each segment label', async ({ page }) => {
   await openFixture(page, { scenario: 'segmented-focus' })
   const group = uiTest(page).radioGroup({ name: 'Choices' })

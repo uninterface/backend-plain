@@ -1,6 +1,26 @@
 # Typography and fonts
 
+## Native font stack
+
+Import `@uninterface/backend/font.css` before `@uninterface/backend/style.css`
+for the recommended setup. This selects installed fonts without adding font
+assets or requests. Plain uses `system-ui, sans-serif` for document text and native controls.
+
+For explicitly tagged CJK text, the stack adds an installed regional Noto Sans
+CJK face. It selects SC for Simplified Chinese, TC for Traditional Chinese,
+HK for Hong Kong, JP for Japanese, and KR for Korean. Use a content `lang`
+attribute, including on teleported surfaces whose language differs from the
+document. The browser continues down the stack if the selected face is unavailable.
+
+Set `--uninterface-font-family` to supply the application's full font priority
+list. It takes precedence over the selected preset and can be scoped by language.
+
 ## Default font set
+
+For the optional web font set, import `@uninterface/backend/font-cdn.css` for
+CDN delivery or `@uninterface/backend/font-bundled.css` for local assets. If
+upgrading an application that used `font.css` to load web fonts, switch that
+import to `font-cdn.css` to keep CDN delivery.
 
 Plain’s supplied set uses **Inter Variable** with Noto Sans SC/TC fallbacks.
 
