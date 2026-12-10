@@ -8,11 +8,15 @@ For navigation modes, the `end` slot and current-location behavior, see
 
 ## Native width and rail
 
-Horizontal menus fill the offer. Vertical modes size to their content.
+Horizontal menus fill the offer. Labeled vertical modes size to their content.
 
-The icon rail defaults to `4rem` wide with `1rem` icons. For Core versions
-that expose the `measurements` option, see **Theme measurements** in the
-corresponding Core guide index for application overrides.
+The icon rail defaults to `4rem` wide with `1rem` icons. The
+`navigation-rail-inline-size` theme measurement sets the rail width and
+aligns the labeled root icon column to its center. Groups preserve the
+hierarchy level of their entries. Persistent submenu levels indent.
+Choose a width that fits the icon artwork and the row's hit area. For
+Core versions that expose the `measurements` option, see **Theme
+measurements** in the corresponding Core guide index for application overrides.
 
 ## Vertical navbar
 

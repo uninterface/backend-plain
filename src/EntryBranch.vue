@@ -74,6 +74,7 @@
     :aria-label="label"
     :aria-busy="status?.pending || undefined"
     :data-parent="parentKey"
+    :data-entry-group="group || undefined"
     :tabindex="!navigation && !group ? -1 : undefined"
   >
     <li

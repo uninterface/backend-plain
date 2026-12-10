@@ -1838,7 +1838,14 @@ body,
 .plain-entry-navigation.plain-navigation-vertical {
   display: block;
 }
-.plain-navigation-tree .plain-navigation-tree {
+/* The navigation surface supplies its own edge. Groups inherit the same
+   inline allocation as their siblings. */
+.plain-entry-navigation.plain-navigation-vertical,
+.plain-navigation-vertical[data-entry-group] {
+  padding-inline: 0;
+}
+/* Only a persistent submenu introduces another hierarchy level. */
+.plain-navigation-tree .plain-navigation-tree:not([data-entry-group]) {
   padding-inline-start: 1rem;
 }
 .plain-entry-item[data-current-ancestor] {
@@ -1857,7 +1864,8 @@ body,
 }
 
 .plain-entry-navigation.plain-navigation-rail {
-  inline-size: max-content;
+  inline-size: var(--uninterface-measure-navigation-rail-inline-size, 4rem);
+  max-inline-size: 100%;
 }
 .plain-navigation-hidden-label {
   inset-block-start: 0;
@@ -1882,13 +1890,6 @@ body,
 }
 .plain-navigation-surface[data-navigation-width='full'] {
   inline-size: 100%;
-}
-.plain-navigation-surface:is(
-    [data-navigation-mode='vertical-tree'],
-    [data-navigation-mode='vertical-popup']
-  )
-  > .plain-entry-navigation {
-  padding-inline: 0;
 }
 .plain-navigation-surface[data-navigation-boundary='inline-end'] {
   border-inline-end: 1px solid var(--plain-border);
@@ -1931,8 +1932,19 @@ body,
   min-block-size: 2.5rem;
   padding-inline: 0.75rem;
 }
+/* Keep the leading icon column at the rail center, including at tree levels
+   where the enclosing submenu already provides the hierarchy inset. */
+.plain-entry-item[data-navigation-row='labelled'] {
+  padding-inline-start: max(
+    0px,
+    calc(
+      var(--uninterface-measure-navigation-rail-inline-size, 4rem) / 2 - 0.5em
+    )
+  );
+}
 .plain-entry-item[data-navigation-row='rail'] {
-  inline-size: 2.5rem;
+  inline-size: 100%;
+  padding-inline: 0;
   justify-content: center;
 }
 .plain-entry-item[data-navigation-row='rail'] > .plain-entry-icon {
