@@ -6,7 +6,7 @@
     "check": "vue-tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@uninterface/backend": "git+https://github.com/uninterface/backend-plain.git#main",
+    "@uninterface/backend": "file:./backend-plain.tgz",
     "vue": "3.5.43"
   },
   "devDependencies": {
