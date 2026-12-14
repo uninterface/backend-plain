@@ -49,3 +49,15 @@ allocation](reviewed-components.md#upload-size-checks) for the package’s size 
 The reference checkable layout aligns the first line of the label and the control. Wrapped
 descriptions stay in the label column. See [checkable field
 strategies](strategies.md#checkable-control-labels).
+
+## Linear layout sizing
+
+This adapter declares `layout.division.v2` and retains v1. Use a matching Core
+package with the `layoutGridTracks` backend helper. Horizontal scroll rows
+keep a standalone button in an adaptive content allocation at its natural
+width so short labels stay together. Messages can still wrap. Numeric
+allocations and non-scrolling rows keep their usual sizing. Choose
+`preferred` when preserving intrinsic width takes priority over fitting the row.
+Allow scrolling if it overflows. Vertical intrinsic tracks keep their height.
+See the installed Core package's `docs/api/components/UiLayout.md` for the
+allocation rules and the keyed control example in `docs/guides/responsive-layouts.md`.

@@ -296,6 +296,14 @@ legend.plain-label {
   min-width: 0;
   min-height: 0;
 }
+/* CSS Text permits breaks between many CJK characters, so min-content
+   can fit just one character. Use max-content for standalone actions
+   in scrollable rows to keep their captions together.
+   https://www.w3.org/TR/css-text-3/#line-breaking
+   https://www.w3.org/TR/css-sizing-3/#intrinsic-sizes */
+.plain-layout-scrolling-content > .plain-button-host:only-child {
+  min-inline-size: max-content;
+}
 .plain-layout:focus-visible {
   outline: 3px solid var(--plain-focus);
   outline-offset: -3px;
