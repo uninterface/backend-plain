@@ -46,6 +46,10 @@ input behavior.
 
 ### Buttons
 
+`UiButtonGroup` uses a row or column of native buttons with shared borders. Supply a localized `aria-label` for the group. Its buttons keep independent focus, loading and activation. Both orientations support mixed actions and toggles. The group owns button widths and scrolls locally if its contents exceed the available width.
+
+`UiToggleButton` uses a native button with a filled surface and inset border when pressed. In forced colors, the pressed state uses system highlight colors. Read-only indicators keep their state visible and skip Tab navigation.
+
 Buttons default to secondary and filled. Neutral buttons apply the requested role on hover,
 focus, and press. The loading mark is static. Plain supports the six baseline roles. Accent
 is unavailable.

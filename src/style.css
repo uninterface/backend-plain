@@ -585,7 +585,10 @@ legend.plain-label {
   background: transparent;
   border-color: transparent;
 }
-:is(.plain-variant-text, .plain-variant-icon):hover:not(:disabled) {
+:is(.plain-variant-text, .plain-variant-icon):hover:not(
+    :disabled,
+    .plain-toggle-button[aria-pressed='true']
+  ) {
   background: color-mix(in srgb, var(--plain-color) 10%, var(--plain-surface));
 }
 .plain-variant-icon {
@@ -4124,4 +4127,56 @@ body,
 
 .plain-tree [role='treeitem'][aria-disabled='true'] {
   opacity: 0.55;
+}
+
+/* A display-only toggle keeps its native state colors without hover feedback. */
+.plain-toggle-button[data-ui-readonly] {
+  pointer-events: none;
+}
+.plain-toggle-button[aria-pressed='true'] {
+  color: var(--plain-on-color);
+  background-color: var(--plain-color);
+  border-color: var(--plain-color);
+  box-shadow: inset 0 0 0 2px var(--plain-surface);
+}
+@media (forced-colors: active) {
+  .plain-toggle-button[aria-pressed='true'] {
+    color: HighlightText;
+    background-color: Highlight;
+    forced-color-adjust: none;
+    box-shadow: none;
+  }
+}
+
+/* Keep joined buttons together with local scrolling at narrow widths. */
+.plain-button-group {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.plain-button-group > div {
+  display: inline-flex;
+  vertical-align: top;
+  border: 1px solid var(--plain-secondary);
+}
+.plain-button-group > [data-orientation='vertical'] {
+  flex-direction: column;
+}
+.plain-button-group .plain-button {
+  border: 0;
+}
+.plain-button-group > [data-orientation='vertical'] > .plain-button {
+  aspect-ratio: auto;
+}
+.plain-button-group > [data-orientation='horizontal'] > button + button {
+  border-inline-start: 1px solid var(--plain-secondary);
+}
+.plain-button-group > [data-orientation='vertical'] > button + button {
+  border-block-start: 1px solid var(--plain-secondary);
+}
+.plain-button-group .plain-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
 }

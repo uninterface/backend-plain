@@ -3,6 +3,7 @@ import { createUiTest } from '@uninterface/testing/playwright'
 import type { Locator, Page } from '@playwright/test'
 import { uiTestAdapter } from './index'
 import type { mount as mountProgress } from './fixtures/progress-bar'
+import type { mount as mountToggle } from './fixtures/toggle-button'
 import type { mount as mountSurfaces } from './fixtures/disabled-surfaces'
 import { build } from './fixture-build.mjs'
 import { createBrowserFixture } from '@uninterface/testing/fixture-build'
@@ -11,6 +12,10 @@ import type { send } from './fixtures/feedback-actions'
 const openProgress = createBrowserFixture(
   build,
   new URL('./fixtures/progress-bar.ts', import.meta.url),
+)
+const openToggle = createBrowserFixture(
+  build,
+  new URL('./fixtures/toggle-button.ts', import.meta.url),
 )
 const openSurfaces = createBrowserFixture(
   build,
@@ -36,6 +41,58 @@ type ProgressPage = Window & {
 type SurfacesPage = Window & {
   Fixture: { mount: typeof mountSurfaces }
   fixture: Awaited<ReturnType<typeof mountSurfaces>>
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`pressed toggle icons retain contrast on hover (${colorScheme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme })
+    await openToggle(page)
+    await page.evaluate(() => {
+      const { Fixture } = window as unknown as {
+        Fixture: { mount: typeof mountToggle }
+      }
+      return Fixture.mount()
+    })
+    const toggle = page.getByRole('button', { name: 'Bookmark', pressed: true })
+    await expect(toggle.locator('svg')).toBeVisible()
+    const contrast = () =>
+      toggle.evaluate((button) => {
+        // Resolve both rgb() and color-mix() results to sRGB for WCAG contrast.
+        // https://www.w3.org/TR/WCAG22/#dfn-relative-luminance
+        // https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio
+        const ctx = document.createElement('canvas').getContext('2d')!
+        function luminance(color: string) {
+          ctx.fillStyle = color
+          ctx.fillRect(0, 0, 1, 1)
+          const [r, g, b] = Array.from(
+            ctx.getImageData(0, 0, 1, 1).data,
+            (byte) => {
+              const value = byte / 255
+              return value <= 0.04045
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4
+            },
+          )
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        const background = luminance(getComputedStyle(button).backgroundColor)
+        const icon = luminance(
+          getComputedStyle(button.querySelector('svg')!).color,
+        )
+        return (
+          (Math.max(background, icon) + 0.05) /
+          (Math.min(background, icon) + 0.05)
+        )
+      })
+    // The icon identifies the Bookmark control. WCAG 2.2 SC 1.4.11 requires
+    // at least 3:1 against its background both at rest and on hover.
+    // https://www.w3.org/TR/WCAG22/#non-text-contrast
+    expect(await contrast()).toBeGreaterThanOrEqual(3)
+    await toggle.hover()
+    expect(await contrast()).toBeGreaterThanOrEqual(3)
+  })
 }
 
 test('badge treatment follows the prop while preserving caller data attributes', async ({
