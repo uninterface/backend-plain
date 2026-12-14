@@ -50,9 +50,11 @@ input behavior.
 
 `UiToggleButton` uses a native button with a filled surface and inset border when pressed. In forced colors, the pressed state uses system highlight colors. Read-only indicators keep their state visible and skip Tab navigation.
 
+Plain uses a static loading mark. On icon-only actions and toggles, the mark replaces the
+artwork at the center of the button without changing its dimensions.
+
 Buttons default to secondary and filled. Neutral buttons apply the requested role on hover,
-focus, and press. The loading mark is static. Plain supports the six baseline roles. Accent
-is unavailable.
+focus, and press. Plain supports the six baseline roles. Accent is unavailable.
 
 <a id="input-styled-controls"></a>
 

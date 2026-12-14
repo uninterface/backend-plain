@@ -612,16 +612,17 @@ legend.plain-label {
 }
 .plain-variant-icon:has(> .plain-button-icon [data-ui-icon-sized]) {
   min-inline-size: min-content;
+}
+/* Icon-only collection actions can use other variants. Keep the artwork in
+   layout so the mark and flex gap cannot enlarge a square button. */
+.plain-button[aria-busy='true']:has(> .plain-button-label-hidden) {
   position: relative;
 }
-.plain-variant-icon[aria-busy='true']:has(
-    > .plain-button-icon [data-ui-icon-sized]
-  )
+.plain-button[aria-busy='true']:has(> .plain-button-label-hidden)
   > .plain-button-icon {
   visibility: hidden;
 }
-.plain-variant-icon:has(> .plain-button-icon [data-ui-icon-sized])
-  > .plain-button-indicator {
+.plain-button:has(> .plain-button-label-hidden) > .plain-button-indicator {
   position: absolute;
   margin-inline-end: 0;
   text-align: center;
