@@ -1405,6 +1405,9 @@ body,
 }
 
 .plain-tooltip {
+  /* A hydrated teleport can precede its trigger. Keep the bubble out of
+     flow before the first measurement so it cannot shift the click target. */
+  position: fixed;
   box-sizing: border-box;
   max-inline-size: min(24rem, calc(100vw - 1rem));
   padding: 0.5rem 0.75rem;
