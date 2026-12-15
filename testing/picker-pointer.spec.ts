@@ -15,7 +15,7 @@ for (const multiple of [false, true]) {
     const picker = page.getByLabel('Retryable picker', { exact: true })
     const reads = page.getByRole('status', { name: 'Picker reads' })
     const failures = page.getByRole('status', { name: 'Picker failures' })
-    const sourceStatus = page.locator('[data-uninterface-source-state]')
+    const sourceStatus = page.locator('[data-ui-source-state]')
     await expect(picker).toHaveJSProperty('tagName', 'SELECT')
     await expect(picker).toHaveJSProperty('multiple', multiple)
     await expect(reads).toHaveText('0')
@@ -33,10 +33,7 @@ for (const multiple of [false, true]) {
     await picker.click({ button: 'left' })
     await expect(reads).toHaveText('2')
     await expect(failures).toHaveText('1')
-    await expect(sourceStatus).toHaveAttribute(
-      'data-uninterface-source-state',
-      'ready',
-    )
+    await expect(sourceStatus).toHaveAttribute('data-ui-source-state', 'ready')
     await expect(
       picker.locator('option', { hasText: 'Available choice' }),
     ).toHaveCount(1)

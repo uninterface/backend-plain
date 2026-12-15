@@ -137,7 +137,7 @@
     </button>
     <span
       :id="`${binding.id}-source-status`"
-      :data-uninterface-source-state="status.state"
+      :data-ui-source-state="status.state"
       class="plain-select-status"
       role="status"
       :aria-live="status.state === 'error' ? 'off' : undefined"
