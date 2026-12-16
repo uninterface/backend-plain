@@ -41,6 +41,15 @@ Actions use the application theme’s existing button geometry.
 
 ## Toast and notification targets
 
+Both targets support `feedback.floating.v2`. The viewport follows the active
+managed modal in the application by default. A managed dialog or native
+popover opened inside a delivery delays transfer to a newer modal for the
+whole target. If the host closes first, the target and its open interaction
+return together to the previous modal or page. A covering modal alone does
+not pause expiry. Set `presentation: 'local'` at target creation to keep the
+original overlay destination. In both modes the creating scope owns the
+deliveries and their lifetime.
+
 The compact toast keeps an optional title inline. Notifications use a larger inset and a
 separate title. Both use Plain’s reference surface and `--plain-focus` outline. Core’s
 `docs/guides/toasts-and-notifications.md` covers delivery configuration, focus and timer
