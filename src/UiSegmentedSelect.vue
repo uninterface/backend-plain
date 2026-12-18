@@ -8,11 +8,11 @@
     useUiFieldDescription,
     useUiFieldFailure,
   } from '@uninterface/uninterface/backend'
-  import type { UiChoiceGroupViewProps } from '@uninterface/uninterface/backend'
+  import type { UiSegmentedSelectViewProps } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
 
   defineOptions({ inheritAttrs: false })
-  const props = defineProps<UiChoiceGroupViewProps>()
+  const props = defineProps<UiSegmentedSelectViewProps>()
   const emit = defineEmits<{ choose: [key: string]; blur: [] }>()
   const root = ref<HTMLElement>()
   const size = useControlSize('UiSegmentedSelect')
@@ -101,6 +101,7 @@
           :data-ui-option-key="option.key"
           class="plain-segment"
           :class="[size, { 'plain-segment-invalid': failure }]"
+          :style="{ '--plain-segment-color': `var(--plain-${option.color})` }"
         >
           <input
             :id="`${binding.id}-option-${index}`"
@@ -176,7 +177,7 @@
     white-space: nowrap;
     cursor: pointer;
     background: var(--plain-surface);
-    color: var(--plain-text);
+    color: var(--plain-segment-color);
   }
   .plain-segment:first-child {
     border-start-start-radius: inherit;
@@ -212,8 +213,13 @@
     clip-path: inset(50%);
     overflow: hidden;
   }
+  @media (hover: hover) {
+    .plain-segment:hover:has(input:enabled:not(:checked)) {
+      background: color-mix(in srgb, currentColor 8%, var(--plain-surface));
+    }
+  }
   .plain-segment:has(:checked) {
-    background: var(--plain-primary);
+    background: var(--plain-segment-color);
     color: var(--plain-on-color);
   }
   .plain-segment:has(:disabled) {
@@ -242,9 +248,16 @@
     padding: 0.75rem 1rem;
   }
   @media (forced-colors: active) {
-    .plain-segment:has(:checked) {
-      outline: 2px solid Highlight;
-      outline-offset: -3px;
+    /* The fill can disappear. Keep the selection visible even while the
+       label's own outline shows keyboard focus.
+       https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+    .plain-segment:has(input:checked)::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 2px solid Highlight;
+      border-radius: inherit;
+      pointer-events: none;
     }
   }
 </style>
