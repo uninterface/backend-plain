@@ -3544,7 +3544,13 @@ body,
 .plain-query-badge[data-ui-sort-dragging] [data-ui-sort-reorder] {
   cursor: grabbing;
 }
-.plain-query-badge[data-ui-sort-drop]::after {
+/* Position from the allocation edge so badge borders do not bias the midpoint. */
+[data-ui-collection-sort-badges]
+  > .plain-layout-item:has(> .plain-query-badge[data-ui-sort-drop]) {
+  position: relative;
+}
+[data-ui-collection-sort-badges]
+  > .plain-layout-item:has(> .plain-query-badge[data-ui-sort-drop])::after {
   content: '';
   position: absolute;
   inset-block: 0;
@@ -3552,10 +3558,16 @@ body,
   background: currentColor;
   pointer-events: none;
 }
-.plain-query-badge[data-ui-sort-drop='before']::after {
-  inset-inline-start: -3px;
+[data-ui-collection-sort-badges]
+  > .plain-layout-item:has(
+    > .plain-query-badge[data-ui-sort-drop='before']
+  )::after {
+  inset-inline-start: calc(-1px - var(--ui-sort-drop-gap, 4px) / 2);
 }
-.plain-query-badge[data-ui-sort-drop='after']::after {
+[data-ui-collection-sort-badges]
+  > .plain-layout-item:has(
+    > .plain-query-badge[data-ui-sort-drop='after']
+  )::after {
   inset-inline-end: -3px;
 }
 .plain-query-badge-announcement {
