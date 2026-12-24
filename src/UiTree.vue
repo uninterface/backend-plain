@@ -40,14 +40,14 @@
   >
     <div
       v-if="binding.empty"
-      class="ui-tree-empty"
+      class="plain-tree-empty"
     >
       <slot name="empty" />
     </div>
     <div
       v-for="status in feedback"
       :key="status.key ?? ''"
-      class="ui-tree-status"
+      class="plain-tree-status"
     >
       <slot
         name="feedback"
@@ -69,12 +69,13 @@
           node.context.expandable ? node.context.expanded : undefined
         "
         class="plain-tree-row"
-        :class="[size, { 'plain-tree-selected': node.context.selected }]"
-        :style="{ '--ui-tree-depth': node.context.depth - 1 }"
+        :class="size"
+        :style="{ '--plain-tree-depth': node.context.depth - 1 }"
         @click="binding.activate(node.context.key)"
       >
         <span
-          class="ui-tree-disclosure"
+          class="plain-tree-disclosure"
+          data-ui-tree-disclosure
           aria-hidden="true"
           @click.stop="binding.toggle(node.context.key, !node.context.expanded)"
         >
@@ -84,8 +85,12 @@
           />
         </span>
         <input
-          v-if="binding.selection === 'multiple'"
-          type="checkbox"
+          v-if="binding.selection !== 'none'"
+          :type="
+            binding.selection === 'single'
+              ? (binding.singleSelectionIndicator ?? 'radio')
+              : 'checkbox'
+          "
           class="plain-checkbox"
           :class="size"
           data-ui-tree-check
@@ -98,17 +103,18 @@
             node.context.disabled ||
             !node.context.selectable
           "
+          @mousedown.prevent
           @click.stop
           @change="checkInput($event, node.context)"
         />
         <span
           :data-ui-tree-key="node.context.key"
-          class="ui-tree-content"
+          class="plain-tree-content"
         >
           <span
             v-if="$slots.icon"
             aria-hidden="true"
-            class="ui-tree-icon"
+            class="plain-tree-icon"
           >
             <slot
               name="icon"
@@ -116,30 +122,42 @@
               :context="node.context"
             />
           </span>
-          <span class="ui-tree-label">
+          <span class="plain-tree-line">
+            <span class="plain-tree-label">
+              <slot
+                :item="node.item"
+                :context="node.context"
+              >
+                {{ node.context.label }}
+              </slot>
+            </span>
             <slot
-              :item="node.item"
-              :context="node.context"
+              v-if="node.loading"
+              name="loading"
+              :id="statusId(node.context.key)"
+            />
+            <span
+              v-if="$slots.end"
+              :id="uid + '-end-' + encodeURIComponent(node.context.key)"
+              class="plain-tree-end"
             >
-              {{ node.context.label }}
-            </slot>
-          </span>
-          <slot
-            v-if="node.loading"
-            name="loading"
-            :id="statusId(node.context.key)"
-          />
-          <span
-            v-if="$slots.end"
-            :id="uid + '-end-' + encodeURIComponent(node.context.key)"
-            class="ui-tree-end"
-          >
+              <slot
+                name="end"
+                :item="node.item"
+                :context="node.context"
+              />
+            </span>
             <slot
-              name="end"
+              name="actions"
               :item="node.item"
               :context="node.context"
             />
           </span>
+          <slot
+            name="description"
+            :item="node.item"
+            :context="node.context"
+          />
         </span>
       </div>
     </div>
